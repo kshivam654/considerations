@@ -1,0 +1,9 @@
+{
+  "name": "considerations",
+  "version": "0.1.0",
+  "description": "Records the intuitions and considerations behind each change in its commit message and carries them into the PR/MR description, so reviewers (and their Claude) can review against the author's reasoning.",
+  "author": { "name": "kshivam654", "url": "https://github.com/kshivam654" },
+  "repository": "https://github.com/kshivam654/considerations",
+  "license": "MIT",
+  "keywords": ["commit", "code-review", "pull-request", "merge-request", "decisions"]
+}

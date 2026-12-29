@@ -1,0 +1,14 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "considerations",
+  "description": "Commit-time reasoning that shows up in code review.",
+  "owner": { "name": "kshivam654", "url": "https://github.com/kshivam654" },
+  "plugins": [
+    {
+      "name": "considerations",
+      "description": "Attach decisions, rejected options, risks and unchecked areas to commits and PR/MR descriptions.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}

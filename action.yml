@@ -1,0 +1,33 @@
+name: Considerations
+description: Copy the Considerations blocks from a pull request's commits into its description.
+branding:
+  icon: message-square
+  color: gray-dark
+inputs:
+  token:
+    description: Token with pull-requests write access.
+    default: ${{ github.token }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        REPO: ${{ github.repository }}
+        PR: ${{ github.event.pull_request.number }}
+      run: |
+        set -euo pipefail
+        if [ -z "$PR" ]; then echo "Not a pull_request event; nothing to do."; exit 0; fi
+        tmp="$(mktemp -d)"
+        # Commit messages come from the API, so no PR code is checked out or run.
+        # shortcut: GitHub lists at most 250 commits per PR here; bigger PRs lose the rest.
+        gh api --paginate "repos/$REPO/pulls/$PR/commits" \
+          --jq '.[] | {sha: .sha, message: .commit.message} | tojson' > "$tmp/commits.jsonl"
+        gh api "repos/$REPO/pulls/$PR" --jq '.body // ""' > "$tmp/body.md"
+        node "$GITHUB_ACTION_PATH/bin/considerations.js" pr-body "$tmp/body.md" < "$tmp/commits.jsonl" > "$tmp/new.md"
+        if cmp -s <(sed -e '$a\' "$tmp/body.md") <(sed -e '$a\' "$tmp/new.md"); then
+          echo "Description already up to date."
+        else
+          gh api -X PATCH "repos/$REPO/pulls/$PR" -F "body=@$tmp/new.md" > /dev/null
+          echo "Updated the Considerations section of #$PR."
+        fi
