@@ -84,7 +84,7 @@ GitLab: run `node bin/considerations.js collect origin/$CI_MERGE_REQUEST_TARGET_
 ## Development
 
 ```
-node --test test/
+node --test
 claude --plugin-dir .    # try it locally
 ```
 
